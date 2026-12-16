@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Invitación al Agasajo Navideño - Sindicato de Auxiliares del Hospital Julio Endara. 19 de Diciembre 2026, La Chimenea - Parrillas & Restaurant.">
+  <meta name="theme-color" content="#D4AF37">
+  <title>¡La Navidad se disfruta más en familia! | Agasajo Navideño</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=Great+Vibes&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#mainContent" class="skip-link">Saltar al contenido principal</a>
+  <canvas id="snowCanvas" aria-hidden="true"></canvas>
+
+  <!-- Audio Player Flotante -->
+  <div class="audio-player" id="audioPlayer">
+    <audio id="bgMusic" src="audio/cancion.mp3" loop preload="auto"></audio>
+    <button class="audio-toggle" id="audioToggle" aria-label="Silenciar música" aria-pressed="false">
+      <svg class="icon-volume" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+      </svg>
+      <svg class="icon-muted" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: none;">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <line x1="23" y1="9" x2="17" y2="15"></line>
+        <line x1="17" y1="9" x2="23" y2="15"></line>
+      </svg>
+      <span class="audio-toggle-pulse" aria-hidden="true"></span>
+    </button>
+  </div>
+
+  <!-- Animación Sobre Elegante de Apertura -->
+  <div class="envelope-overlay" id="envelopeOverlay" role="dialog" aria-label="Abrir invitación" aria-modal="true">
+    <div class="envelope" id="envelope">
+      <div class="envelope-back"></div>
+      <div class="envelope-flap"></div>
+      <div class="envelope-front">
+        <div class="envelope-seal" aria-hidden="true"></div>
+        <div class="envelope-content">
+          <span class="envelope-icon" aria-hidden="true">✦</span>
+          <p class="envelope-text">Toca para abrir</p>
+          <p class="envelope-hint" aria-hidden="true">Desliza ↑ para abrir</p>
+        </div>
+      </div>
+      <div class="envelope-inner">
+        <div class="envelope-lining"></div>
+        <div class="envelope-letter" aria-live="polite">
+          <p class="envelope-letter-title">Invitación Navideña</p>
+          <p class="envelope-letter-text typewriter-text" id="typewriterText">Te esperamos para compartir una tarde mágica de unión y alegría</p>
+          <p class="envelope-letter-signature">Sindicato de Auxiliares<br>Hospital Julio Endara</p>
+        </div>
+        <span class="inner-icon" aria-hidden="true">🎄</span>
+      </div>
+      <div class="envelope-particles" id="envelopeParticles" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <main id="mainContent" hidden>
+    <!-- HERO -->
+    <section class="hero" id="hero" aria-labelledby="heroTitle">
+      <div class="hero-bg"></div>
+      <div class="hero-frame">
+        <div class="corner-ornament top-left"></div>
+        <div class="corner-ornament top-right"></div>
+        <div class="corner-ornament bottom-left"></div>
+        <div class="corner-ornament bottom-right"></div>
+      </div>
+      <div class="container hero-content">
+        <div class="institutional-badge" data-animate="fade-down">
+          <span class="badge-icon" aria-hidden="true">✦</span>
+          <span>Sindicato de Auxiliares del Hospital Julio Endara</span>
+        </div>
+        <h1 id="heroTitle" class="hero-title" data-animate="fade-up">¡La Navidad se disfruta más en familia!</h1>
+        <p class="hero-subtitle" data-animate="fade-up" style="transition-delay: 150ms;">Te invitamos a compartir una tarde mágica de unión, alegría y tradición navideña junto a tus compañeros y seres queridos.</p>
+
+        <!-- Cuenta Regresiva -->
+        <div class="countdown-card" data-animate="zoom-in" style="transition-delay: 300ms;">
+          <div class="countdown-heading">Tiempo para la celebración</div>
+          <div class="countdown" id="countdown">
+            <div class="countdown-box">
+              <span class="countdown-value" id="countdownDays">00</span>
+              <span class="countdown-label">Días</span>
+            </div>
+            <span class="countdown-sep" aria-hidden="true">:</span>
+            <div class="countdown-box">
+              <span class="countdown-value" id="countdownHours">00</span>
+              <span class="countdown-label">Horas</span>
+            </div>
+            <span class="countdown-sep" aria-hidden="true">:</span>
+            <div class="countdown-box">
+              <span class="countdown-value" id="countdownMinutes">00</span>
+              <span class="countdown-label">Min</span>
+            </div>
+            <span class="countdown-sep" aria-hidden="true">:</span>
+            <div class="countdown-box">
+              <span class="countdown-value" id="countdownSeconds">00</span>
+              <span class="countdown-label">Seg</span>
+            </div>
+          </div>
+        </div>
+
+        
+        <button class="scroll-down-btn" id="scrollDownBtn" aria-label="Desplazarse hacia abajo">
+          <span class="mouse-icon"><span class="wheel"></span></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- DETALLES DEL EVENTO -->
+    <section class="section details-section" id="details" aria-labelledby="detailsTitle">
+      <div class="container">
+        <header class="section-header" data-animate="fade-up">
+          <span class="section-tag">Detalles del Evento</span>
+          <h2 id="detailsTitle" class="section-title">Información Importante</h2>
+          <p class="section-subtitle">Todo lo que necesitas saber para disfrutar de esta noche especial</p>
+          <div class="title-divider">
+            <span class="divider-line"></span>
+            <span class="divider-icon" aria-hidden="true">✦</span>
+            <span class="divider-line"></span>
+          </div>
+        </header>
+        <div class="cards-grid">
+          <article class="card-glass" data-animate="fade-up">
+            <div class="card-icon-wrap"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg></div>
+            <h3 class="card-title">Fecha y Hora</h3>
+            <p class="card-primary-text">Sábado 19 de Diciembre 2026</p>
+            <p class="card-secondary-text">12:00 PM (Mediodía)</p>
+            <div class="detail-chips">
+              <span class="chip">Recepción: 11:30 AM</span>
+              <span class="chip">Duración: 5 horas aprox.</span>
+            </div>
+          </article>
+          <article class="card-glass" data-animate="fade-up" style="transition-delay: 100ms;">
+            <div class="card-icon-wrap"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg></div>
+            <h3 class="card-title">Lugar</h3>
+            <p class="card-primary-text">La Chimenea - Parrillas & Restaurant</p>
+            <p class="card-secondary-text">Quito - Ecuador</p>
+            <div class="detail-chips">
+              <span class="chip">Salón privado</span>
+            </div>
+          </article>
+          <article class="card-glass" data-animate="fade-up" style="transition-delay: 200ms;">
+            <div class="card-icon-wrap"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></div>
+            <h3 class="card-title">Código de Vestimenta</h3>
+            <p class="card-primary-text">Navideño</p>
+            <p class="card-secondary-text">Sugerimos tonos navideños para compartir la magia de la época</p>
+            <div class="detail-chips">
+              <span class="chip">Detalles o colores festivos</span>
+            </div>
+          </article>
+          <article class="card-glass" data-animate="fade-up" style="transition-delay: 300ms;">
+            <div class="card-icon-wrap"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></div>
+            <h3 class="card-title">Cronograma</h3>
+            <p class="card-primary-text">Momentos especiales preparados</p>
+            <p class="card-secondary-text">Consulta el programa completo abajo</p>
+            <div class="detail-chips">
+              <span class="chip">Bienvenida</span>
+              <span class="chip">Almuerzo</span>
+              <span class="chip">Sorteos</span>
+              <span class="chip">Baile</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIMELINE / CRONOGRAMA -->
+    <section class="section" id="timeline" aria-labelledby="timelineTitle" style="background: radial-gradient(circle at 20% 50%, rgba(198,40,40,0.15) 0%, transparent 50%), #0A0F0D;">
+      <div class="container">
+        <header class="section-header" data-animate="fade-up">
+          <span class="section-tag">Programa</span>
+          <h2 id="timelineTitle" class="section-title">Cronograma del Evento</h2>
+          <p class="section-subtitle">Una noche diseñada para crear recuerdos inolvidables</p>
+        </header>
+        <div class="timeline" id="timelineContainer">
+          <!-- Generado por JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- MAPA -->
+    <section class="section" id="map" aria-labelledby="mapTitle">
+      <div class="container">
+        <header class="section-header" data-animate="fade-up">
+          <span class="section-tag">Ubicación</span>
+          <h2 id="mapTitle" class="section-title">¿Cómo llegar?</h2>
+          <p class="section-subtitle">La Chimenea te espera con los brazos abiertos</p>
+        </header>
+        <div class="map-card-container" data-animate="fade-up">
+          <div class="map-info-bar">
+            <div class="map-info-item">
+              <span class="map-info-icon" aria-hidden="true">📍</span>
+              <div>
+                <strong style="color: var(--color-gold-light);">La Chimenea - Parrillas & Restaurant</strong>
+                <br><span style="color: var(--color-text-muted); font-size: 0.85rem;">Gonzalo Díaz de Pineda y Pedro Dorado, 170602 Quito</span>
+              </div>
+            </div>
+            <a href="https://maps.app.goo.gl/FgLsd9H5dRuVwGrZA" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-sm" data-animate="fade-up">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg>
+              Abrir en Maps
+            </a>
+          </div>
+          <div class="map-frame-wrapper">
+            <iframe id="mapIframe" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.847448208852!2d-78.48567422453928!3d-0.1746927357906717!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x91d59f4d5b5b5b5b%3A0x5b5b5b5b5b5b5b5b!2sLa%20Chimenea%20-%20Parrillas%20%26%20Restaurant!5e0!3m2!1ses!2sec!4v1700000000000!5m2!1ses!2sec" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Ubicación La Chimenea - Parrillas & Restaurant"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALERÍA ANTES DEL EVENTO -->
+    <section class="section gallery-section" id="gallery-before" aria-labelledby="galleryBeforeTitle">
+      <div class="container">
+        <header class="section-header" data-animate="fade-up">
+          <span class="section-tag">Galería Colaborativa</span>
+          <h2 id="galleryBeforeTitle" class="section-title">Recuerdos Navideños</h2>
+          <p class="section-subtitle">Comparte tus mejores fotos navideñas de años anteriores y crea el ambiente antes del evento</p>
+        </header>
+
+        <!-- Zona de Subida -->
+        <div class="upload-zone" id="uploadZoneBefore" data-animate="fade-up" role="region" aria-label="Subir fotos antes del evento">
+          <span class="upload-icon" aria-hidden="true">📷</span>
+          <h3>Sube tus fotos navideñas</h3>
+          <p>Comparte recuerdos de navidades pasadas con tus compañeros del sindicato</p>
+          <button class="btn btn-gold" id="uploadTriggerBefore" type="button">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+            Seleccionar fotos
+          </button>
+          <input type="file" id="fileInputBefore" accept="image/*" multiple hidden aria-label="Seleccionar imágenes para subir">
+          <p class="upload-hint">Arrastra y suelta tus imágenes aquí o haz clic en el botón</p>
+        </div>
+
+        <!-- Grid de Fotos -->
+        <div class="gallery-grid" id="galleryGridBefore" role="list" aria-label="Fotos compartidas antes del evento">
+          <!-- Generado por JS desde localStorage -->
+        </div>
+      </div>
+    </section>
+
+    <!-- GALERÍA DESPUÉS DEL EVENTO -->
+    <section class="section gallery-section gallery-after" id="gallery-after" aria-labelledby="galleryAfterTitle">
+      <div class="container">
+        <header class="section-header" data-animate="fade-up">
+          <span class="section-tag">Después del Evento</span>
+          <h2 id="galleryAfterTitle" class="section-title">Memorias del Agasajo</h2>
+          <p class="section-subtitle">Revive los mejores momentos. Las fotos se publicarán después del 19 de diciembre</p>
+        </header>
+
+        <div class="upload-zone" id="uploadZoneAfter" data-animate="fade-up" role="region" aria-label="Subir fotos después del evento">
+          <span class="upload-icon" aria-hidden="true">🎄</span>
+          <h3>Sube tus fotos del evento</h3>
+          <p>Comparte las fotos que tomaste durante la celebración para que todos las vean</p>
+          <button class="btn btn-gold" id="uploadTriggerAfter" type="button">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+            Seleccionar fotos
+          </button>
+          <input type="file" id="fileInputAfter" accept="image/*" multiple hidden aria-label="Seleccionar imágenes del evento para subir">
+          <p class="upload-hint">Disponible después del evento • Arrastra y suelta o haz clic</p>
+        </div>
+
+        <div class="gallery-grid" id="galleryGridAfter" role="list" aria-label="Fotos del agasajo navideño">
+          <!-- Generado por JS desde localStorage -->
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer" role="contentinfo">
+      <div class="container">
+        <div class="footer-ornament" aria-hidden="true">✦ ✦ ✦</div>
+        <p class="footer-title">¡Te esperamos!</p>
+        <p class="footer-subtitle">Sindicato de Auxiliares del Hospital Julio Endara</p>
+        <p class="footer-copyright">Agasajo Navideño 2026 • La Chimenea - Parrillas & Restaurant</p>
+      </div>
+    </footer>
+  </main>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Visualizador de imagen">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Cerrar visualizador">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+    </button>
+    <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Imagen anterior">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+    </button>
+    <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Imagen siguiente">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+    </button>
+    <img class="lightbox-img" id="lightboxImg" src="" alt="">
+    <p class="lightbox-caption" id="lightboxCaption"></p>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast" role="alert" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
