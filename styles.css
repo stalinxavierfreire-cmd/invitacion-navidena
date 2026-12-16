@@ -43,14 +43,6 @@
 html { scroll-behavior: smooth; font-size: 16px; background-color: var(--color-bg-dark); }
 body { font-family: var(--font-body); color: #E2E8E4; background-color: var(--color-bg-dark); line-height: 1.6; overflow-x: hidden; min-height: 100vh; }
 
-/* Scroll Snap para navegación por secciones */
-html.scroll-snap { scroll-snap-type: y mandatory; }
-html.scroll-snap > body > main > section,
-html.scroll-snap > body > main > footer { scroll-snap-align: start; scroll-snap-stop: always; }
-@media (max-width: 768px) {
-  html.scroll-snap > body > main > section,
-  html.scroll-snap > body > main > footer { scroll-snap-align: center; }
-}
 
 #snowCanvas { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 2; }
 
